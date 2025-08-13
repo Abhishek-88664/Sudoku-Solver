@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Sudoku Solver{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="error-container">
+                <div class="error-icon mb-4">
+                    <i class="fas fa-exclamation-triangle text-warning" style="font-size: 4rem;"></i>
+                </div>
+                
+                <h1 class="display-5 fw-bold mb-3">Oops! Something went wrong</h1>
+                
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    {{ message }}
+                </div>
+                
+                <div class="error-actions mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-home me-2"></i>
+                        Go Home
+                    </a>
+                    <button onclick="history.back()" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Go Back
+                    </button>
+                </div>
+                
+                <div class="mt-5">
+                    <h5 class="mb-3">Common Issues & Solutions</h5>
+                    <div class="text-start">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold">
+                                            <i class="fas fa-image text-primary me-1"></i>
+                                            Image Issues
+                                        </h6>
+                                        <ul class="list-unstyled small">
+                                            <li>• Ensure file is an image (JPG, PNG, etc.)</li>
+                                            <li>• Check file size (max 16MB)</li>
+                                            <li>• Use clear, high-contrast images</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="fw-bold">
+                                            <i class="fas fa-puzzle-piece text-success me-1"></i>
+                                            Puzzle Issues
+                                        </h6>
+                                        <ul class="list-unstyled small">
+                                            <li>• Verify the puzzle is solvable</li>
+                                            <li>• Ensure clear number visibility</li>
+                                            <li>• Check for proper 9x9 grid format</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <p class="text-muted">
+                        <i class="fas fa-question-circle me-1"></i>
+                        Still having trouble? Try refreshing the page or 
+                        <a href="{{ url_for('about') }}" class="text-decoration-none">read our guide</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

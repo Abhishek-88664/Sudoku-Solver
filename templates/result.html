@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Sudoku Solution - Sudoku Solver{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-5 fw-bold text-success">
+                <i class="fas fa-check-circle me-3"></i>
+                Sudoku Solved Successfully!
+            </h1>
+            <p class="lead text-muted">Your puzzle has been solved using advanced AI algorithms</p>
+        </div>
+    </div>
+
+    <!-- Result Comparison -->
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-upload me-2"></i>
+                        Original Image
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="image-container text-center">
+                        <img src="{{ url_for('uploaded_file', filename=original_file) }}" 
+                             class="img-fluid rounded shadow-sm" 
+                             alt="Original Sudoku Image"
+                             style="max-height: 400px; object-fit: contain;">
+                    </div>
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            The puzzle as you uploaded it
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-success text-white text-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-magic me-2"></i>
+                        Solved Solution
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="image-container text-center">
+                        <img src="{{ url_for('result_file', filename=result_file) }}" 
+                             class="img-fluid rounded shadow-sm" 
+                             alt="Solved Sudoku Image"
+                             style="max-height: 400px; object-fit: contain;">
+                    </div>
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-check-circle me-1"></i>
+                            Solution numbers added in red
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <div class="btn-group-lg" role="group">
+                <a href="{{ url_for('download_file', filename=result_file) }}" 
+                   class="btn btn-success btn-lg me-3">
+                    <i class="fas fa-download me-2"></i>
+                    Download Solution
+                </a>
+                <a href="{{ url_for('index') }}" 
+                   class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-plus me-2"></i>
+                    Solve Another
+                </a>
+                <button class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>
+                    Print Result
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solution Details -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title text-center mb-4">
+                        <i class="fas fa-info-circle text-info me-2"></i>
+                        Solution Details
+                    </h4>
+                    
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock text-primary"></i>
+                                </div>
+                                <h5 class="mt-2">Processing Time</h5>
+                                <p class="text-muted">< 5 seconds</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-brain text-success"></i>
+                                </div>
+                                <h5 class="mt-2">Algorithm</h5>
+                                <p class="text-muted">Backtracking</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check text-info"></i>
+                                </div>
+                                <h5 class="mt-2">Accuracy</h5>
+                                <p class="text-muted">100% Valid</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="how-solved">
+                        <h6 class="fw-bold mb-3">How it was solved:</h6>
+                        <ol class="list-group list-group-numbered">
+                            <li class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">Image Processing</div>
+                                    Detected and extracted the Sudoku grid from your image
+                                </div>
+                                <span class="badge bg-primary rounded-pill">✓</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">OCR Recognition</div>
+                                    Used Tesseract OCR to read existing numbers
+                                </div>
+                                <span class="badge bg-primary rounded-pill">✓</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">Puzzle Validation</div>
+                                    Verified the puzzle follows Sudoku rules
+                                </div>
+                                <span class="badge bg-primary rounded-pill">✓</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">Solution Generation</div>
+                                    Applied backtracking algorithm to find the solution
+                                </div>
+                                <span class="badge bg-primary rounded-pill">✓</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-start border-0 px-0">
+                                <div class="ms-2 me-auto">
+                                    <div class="fw-bold">Result Overlay</div>
+                                    Added solution numbers in red on the original image
+                                </div>
+                                <span class="badge bg-primary rounded-pill">✓</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Section -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <div class="card border-0 bg-light">
+                <div class="card-body py-4">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-share-alt text-primary me-2"></i>
+                        Share Your Success
+                    </h5>
+                    <p class="text-muted mb-4">Solved your Sudoku puzzle? Share it with friends!</p>
+                    <div class="social-buttons">
+                        <button class="btn btn-outline-primary me-2" onclick="shareOnTwitter()">
+                            <i class="fab fa-twitter me-1"></i>
+                            Twitter
+                        </button>
+                        <button class="btn btn-outline-primary me-2" onclick="shareOnFacebook()">
+                            <i class="fab fa-facebook me-1"></i>
+                            Facebook
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="copyLink()">
+                            <i class="fas fa-link me-1"></i>
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal for full-size view -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Full Size View</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" class="img-fluid" alt="Full size image">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Add click handlers for full-size image viewing
+document.querySelectorAll('.card-body img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', function() {
+        document.getElementById('modalImage').src = this.src;
+        document.getElementById('modalTitle').textContent = this.alt;
+        new bootstrap.Modal(document.getElementById('imageModal')).show();
+    });
+});
+
+// Share functions
+function shareOnTwitter() {
+    const text = "Just solved a Sudoku puzzle using AI! 🧩✨";
+    const url = window.location.href;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`);
+}
+
+function shareOnFacebook() {
+    const url = window.location.href;
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = event.target.closest('button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-success');
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-secondary');
+        }, 2000);
+    });
+}
+
+// Print optimization
+window.addEventListener('beforeprint', function() {
+    document.querySelector('.container').style.maxWidth = 'none';
+});
+
+window.addEventListener('afterprint', function() {
+    document.querySelector('.container').style.maxWidth = '';
+});
+</script>
+{% endblock %} 

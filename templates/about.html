@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}About - Sudoku Solver{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold mb-4">
+                <i class="fas fa-th-large text-primary me-3"></i>
+                About Sudoku Image Solver
+            </h1>
+            <p class="lead text-muted">
+                Advanced AI-powered solution for solving Sudoku puzzles from images
+            </p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4 text-center">Key Features</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-camera fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Image Processing</h5>
+                            <p class="card-text text-muted">
+                                Advanced computer vision algorithms detect and extract Sudoku grids from any image format with high accuracy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-eye fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">OCR Recognition</h5>
+                            <p class="card-text text-muted">
+                                Tesseract OCR technology reads and recognizes numbers from images with precision, handling various fonts and styles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-brain fa-3x text-info"></i>
+                            </div>
+                            <h5 class="card-title">AI Solving</h5>
+                            <p class="card-text text-muted">
+                                Sophisticated backtracking algorithm solves even the most challenging Sudoku puzzles in seconds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4 text-center">How It Works</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h5>1. Image Upload</h5>
+                        <p class="text-muted">Users upload an image containing a Sudoku puzzle through our intuitive drag-and-drop interface.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h5>2. Grid Detection</h5>
+                        <p class="text-muted">Computer vision algorithms identify and extract the Sudoku grid from the image using contour detection.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h5>3. Number Recognition</h5>
+                        <p class="text-muted">Tesseract OCR processes each cell individually to recognize and extract the existing numbers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h5>4. Puzzle Solving</h5>
+                        <p class="text-muted">Our backtracking algorithm validates the puzzle and finds the complete solution following Sudoku rules.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h5>5. Result Overlay</h5>
+                        <p class="text-muted">Solution numbers are overlaid in red on the original image, maintaining visual context and clarity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4 text-center">Technology Stack</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fab fa-python text-warning me-2"></i>
+                                Backend Technologies
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Flask:</strong> Web framework for Python</li>
+                                <li><strong>OpenCV:</strong> Computer vision and image processing</li>
+                                <li><strong>Tesseract OCR:</strong> Optical character recognition</li>
+                                <li><strong>NumPy:</strong> Numerical computing library</li>
+                                <li><strong>PIL/Pillow:</strong> Image manipulation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fab fa-html5 text-danger me-2"></i>
+                                Frontend Technologies
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Bootstrap 5:</strong> Responsive CSS framework</li>
+                                <li><strong>JavaScript:</strong> Interactive functionality</li>
+                                <li><strong>Font Awesome:</strong> Icon library</li>
+                                <li><strong>Google Fonts:</strong> Typography</li>
+                                <li><strong>HTML5:</strong> Modern web standards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Algorithm Details -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title text-center mb-4">
+                        <i class="fas fa-algorithm text-primary me-2"></i>
+                        Solving Algorithm
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Our Sudoku solver uses a sophisticated backtracking algorithm that efficiently explores 
+                        the solution space while maintaining Sudoku constraints.
+                    </p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Algorithm Features:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Constraint validation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Efficient backtracking</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Optimal solution finding</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Rule compliance checking</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Performance:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-bolt text-warning me-2"></i>Sub-second solving</li>
+                                <li><i class="fas fa-memory text-info me-2"></i>Low memory usage</li>
+                                <li><i class="fas fa-check-circle text-success me-2"></i>100% accuracy</li>
+                                <li><i class="fas fa-shield-alt text-primary me-2"></i>Error handling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Guidelines -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4 text-center">Best Practices</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-thumbs-up me-2"></i>
+                                Do's
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use high-contrast images</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Ensure good lighting</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Keep the grid straight</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Use clear, printed numbers</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Crop to focus on the grid</li>
+                                <li class="mb-0"><i class="fas fa-check text-success me-2"></i>Use standard 9x9 format</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-thumbs-down me-2"></i>
+                                Don'ts
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Avoid blurry images</li>
+                                <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Don't use handwritten numbers</li>
+                                <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Avoid low resolution</li>
+                                <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Don't include background clutter</li>
+                                <li class="mb-2"><i class="fas fa-times text-danger me-2"></i>Avoid extreme angles</li>
+                                <li class="mb-0"><i class="fas fa-times text-danger me-2"></i>Don't use invalid puzzles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="card border-0 bg-primary text-white">
+                <div class="card-body py-5">
+                    <h3 class="card-title mb-3">Ready to solve your Sudoku puzzle?</h3>
+                    <p class="lead mb-4">Upload your image and let our AI do the work!</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-magic me-2"></i>
+                        Start Solving Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.timeline {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2.5rem;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.timeline-content {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border-left: 3px solid #007bff;
+}
+
+.timeline-content h5 {
+    margin-bottom: 0.5rem;
+    color: #343a40;
+}
+</style>
+{% endblock %} 
